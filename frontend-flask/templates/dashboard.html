@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Dashboard</h1>
+    <p>Welcome to your secure dashboard area!</p>
+    <!-- VULNERABILITY: XSS exposure for user details stored via SQLi/XSS payload -->
+    <p>Logged in as: <strong>{{ user.email | safe }}</strong></p>
+    
+    {% if user.is_admin %}
+    <div class="unsafe">
+        <p><strong>Admin Notice:</strong> You have administrative privileges.</p>
+    </div>
+    {% endif %}
+{% endblock %}

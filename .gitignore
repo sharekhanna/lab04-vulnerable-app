@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+.env
+# NOTE: settings.py is intentionally tracked to demonstrate secret exposure.

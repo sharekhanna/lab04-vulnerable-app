@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend-fastapi
+    container_name: lab04_backend
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./backend-fastapi:/app
+    networks:
+      - lab04_net
+
+  frontend:
+    build: ./frontend-flask
+    container_name: lab04_frontend
+    ports:
+      - "5001:5000"
+    depends_on:
+      - backend
+    networks:
+      - lab04_net
+
+networks:
+  lab04_net:
+    driver: bridge

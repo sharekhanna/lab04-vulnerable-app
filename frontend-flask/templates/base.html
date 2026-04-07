@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 04 - Vulnerable App</title>
+    <!-- Simple inline styles for presentation -->
+    <style>
+        body { font-family: sans-serif; background-color: #fce4ec; color: #333; margin: 0; padding: 0; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 2rem; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 8px;}
+        header { background: #e91e63; color: #fff; padding: 1rem 0; text-align: center; margin-bottom: 2rem;}
+        nav a { margin: 0 10px; color: #fff; text-decoration: none; font-weight: bold;}
+        .flashes { color: red; font-weight: bold; }
+        .unsafe { border: 2px dashed red; padding: 10px; margin-top: 20px;}
+        input, select, button { display: block; width: 100%; margin: 10px 0; padding: 10px; box-sizing: border-box;}
+        button { background: #e91e63; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about?name=Guest">About</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="flashes">
+            {% for message in messages %}
+              <!-- VULNERABILITY: User input (e.g. backend error msg) displayed without escaping -->
+              <li>{{ message | safe }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

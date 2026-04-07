@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>User Profile</h1>
+    <!-- VULNERABILITY: Displaying stored PII back to the user without masking it -->
+    <p>Email: {{ user.email }}</p>
+    <p>SIN: {{ user.sin }}</p>
+    <!-- VULNERABILITY: Showing full CC string in profile -->
+    <p>Credit Card: {{ user.cc_number }}</p>
+    
+    <hr>
+
+    <h3>Update Profile</h3>
+    <form method="POST" action="/profile">
+        <input type="hidden" name="action" value="update_profile">
+        <label>Full Name:</label>
+        <input type="text" name="full_name" value="{{ user.full_name }}">
+        <label>Address:</label>
+        <input type="text" name="address" value="{{ user.address }}">
+        <label>Phone:</label>
+        <input type="text" name="phone" value="{{ user.phone }}">
+        <button type="submit">Update Details</button>
+    </form>
+
+    <hr>
+    
+    <h3>Change Password</h3>
+    <form method="POST" action="/profile">
+        <input type="hidden" name="action" value="change_password">
+        <label>New Password:</label>
+        <input type="password" name="new_password" required>
+        <button type="submit">Change Password</button>
+    </form>
+
+    <hr>
+
+    <h3>Danger Zone</h3>
+    <form method="POST" action="/profile" onsubmit="return confirm('Are you sure?');">
+        <input type="hidden" name="action" value="delete_account">
+        <!-- Default red button using inline style without secure nonce - small flaw -->
+        <button type="submit" style="background: red;">Delete Account</button>
+    </form>
+{% endblock %}
